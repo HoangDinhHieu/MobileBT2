@@ -1,0 +1,13 @@
+#Fri Dec 25 20:10:51 GMT+07:00 2026
+base.0=E\:\\Kì 2 Năm 4\\Phát triển ứng dụng trên điện thoại\\BT2 Androi studio\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=E\:\\Kì 2 Năm 4\\Phát triển ứng dụng trên điện thoại\\BT2 Androi studio\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.2=E\:\\Kì 2 Năm 4\\Phát triển ứng dụng trên điện thoại\\BT2 Androi studio\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\8\\classes.dex
+base.3=E\:\\Kì 2 Năm 4\\Phát triển ứng dụng trên điện thoại\\BT2 Androi studio\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+path.0=classes.dex
+path.1=0/classes.dex
+path.2=8/classes.dex
+path.3=classes2.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex
+renamed.2=classes3.dex
+renamed.3=classes4.dex

@@ -1,0 +1,3 @@
+com.hieuhd.itquizmaster
+string app_name
+style Theme_ITQuizMaster

@@ -1,0 +1,33 @@
+Hãy đóng vai một kỹ sư lập trình Android Senior. Hãy giúp tôi xây dựng ứng dụng Android hoàn chỉnh mang tên "IT Quiz Master - Đố Vui Lập Trình & Android" viết bằng ngôn ngữ Kotlin và Jetpack Compose (Material 3), kèm theo file tài liệu README.md chi tiết bằng tiếng Việt để đẩy lên GitHub và kéo về biên dịch ra file APK trên Android Studio.
+
+YÊU CẦU KỸ THUẬT BẮT BUỘC ĐỂ BIÊN DỊCH APK THÀNH CÔNG 100% NGAY LẦN ĐẦU:
+1. Gói toàn bộ mã nguồn giao diện, dữ liệu câu hỏi và logic vào DUY NHẤT 1 file `MainActivity.kt` thuộc package `com.hieuhd.itquizmaster`.
+2. CHỈ sử dụng các thành phần cơ bản ổn định của Jetpack Compose Material 3 (`Surface`, `Card`, `CardDefaults`, `Column`, `Row`, `Box`, `Spacer`, `Text`, `Button`, `OutlinedButton`, `ButtonDefaults`, `LinearProgressIndicator`, `remember`, `mutableStateOf`, `mutableIntStateOf`, `LaunchedEffect` với `kotlinx.coroutines.delay`) và `SharedPreferences` của `Context` để lưu kỷ lục điểm cao nhất (High Score) offline.
+3. TUYỆT ĐỐI KHÔNG dùng thư viện `material-icons-extended`, KHÔNG dùng các API thử nghiệm cần `@OptIn(ExperimentalMaterial3Api::class)` như `TopAppBar` (hãy tự thiết kế thanh tiêu đề đẹp bằng `Surface` / `Row` kết hợp biểu tượng Emoji trực quan như 🧠, 🏆, ⏱️, ✅, ❌, 👤) để đảm bảo không xảy ra bất kỳ lỗi thiếu thư viện hay xung đột phiên bản Compose BOM nào khi biên dịch trên Android Studio.
+4. Viết đầy đủ tất cả các dòng `import` ở đầu file `MainActivity.kt`, không viết tắt `...` hay bỏ lửng bất kỳ đoạn code nào.
+
+YÊU CẦU CHỨC NĂNG ỨNG DỤNG (GỒM 4 MÀN HÌNH ĐIỀU HƯỚNG MƯỢT MÀ BẰNG STATE):
+1. Màn hình Trang chủ (HOME):
+   - Tiêu đề nổi bật "🧠 IT Quiz Master", phụ đề "Thử thách kiến thức Lập trình & Android".
+   - Thẻ hiển thị "🏆 Kỷ lục cao nhất (High Score)" lưu trên thiết bị và tổng số câu hỏi hiện có.
+   - Bộ nút chọn chủ đề: "Tất cả (15 câu)", "Android & Kotlin", "Git & Khoa học máy tính".
+   - Nút chính "🚀 Bắt đầu chơi ngay" và nút phụ "👤 Thông tin tác giả".
+2. Màn hình Chơi Đố Vui (QUIZ):
+   - Tích hợp sẵn ngân hàng 15 câu hỏi trắc nghiệm tiếng Việt hay, chính xác về Lập trình Android (APK, Activity, Jetpack Compose, Gradle), Git/GitHub và Kiến thức lập trình cơ bản (mỗi câu có 4 đáp án A, B, C, D, chỉ số đáp án đúng và 1 câu giải thích ngắn gọn dễ hiểu).
+   - Hiển thị tiến độ câu hỏi (ví dụ "Câu 3 / 10"), điểm số hiện tại (+10 điểm mỗi câu đúng) và đồng hồ đếm ngược 15 giây mỗi câu bằng `LaunchedEffect` kèm thanh `LinearProgressIndicator` đổi màu khi sắp hết giờ (hết 15 giây tự động khóa câu hỏi và hiện đáp án đúng).
+   - Khi người dùng bấm chọn 1 đáp án: đổi màu nút sang Xanh lá nếu Đúng, Đỏ nếu Sai (đồng thời tô xanh đáp án đúng), hiển thị khung "💡 Giải thích:" ở bên dưới và nút "Câu tiếp theo ➔" (hoặc "Xem kết quả 🏁" ở câu cuối). Có nút nhỏ "Thoát" về Trang chủ.
+3. Màn hình Tổng kết (RESULT):
+   - Hiển thị tổng điểm đạt được, số câu trả lời đúng, thông báo nếu phá kỷ lục mới ("🎉 KỶ LỤC MỚI!") và danh hiệu đạt được (ví dụ: "🏆 Bậc thầy Android", "💻 Lập trình viên cứng", "🌱 Tân binh IT").
+   - Hai nút: "🔄 Chơi lại" và "🏠 Về màn hình chính".
+4. Màn hình Thông tin tác giả (AUTHOR):
+   - Hiển thị thẻ thông tin trang trọng, rõ ràng gồm đúng các thông tin sau:
+     + Họ và tên: Hoàng Đình Hiếu
+     + Mã sinh viên: K235480106025
+     + Lớp: K59KTP.K01
+     + Môn học: Phát triển ứng dụng trên thiết bị di động
+     + Quy trình thực hiện: Google AI Studio (Prompting) -> GitHub -> Android Studio (Build APK & Emulator)
+   - Nút "⬅ Quay lại trang chủ".
+
+ĐẦU RA CẦN TRẢ VỀ (TRÌNH BÀY THÀNH 2 KHỐI CODE RIÊNG BIỆT, ĐẦY ĐỦ 100%):
+- Khối 1: Toàn bộ nội dung file `MainActivity.kt`.
+- Khối 2: Toàn bộ nội dung file `README.md` trình bày chuyên nghiệp bằng Markdown tiếng Việt, gồm: Giới thiệu dự án IT Quiz Master, Thông tin tác giả (Hoàng Đình Hiếu - Mã SV: K235480106025 - Lớp: K59KTP.K01 - Môn học: Phát triển ứng dụng trên thiết bị di động), Các tính năng chính, Công nghệ sử dụng (Kotlin, Jetpack Compose, Material 3), Quy trình phát triển từ Google AI Studio -> Push GitHub -> Pull về Android Studio biên dịch APK & chạy mô phỏng máy ảo, cùng Hướng dẫn cài đặt và chạy dự án.

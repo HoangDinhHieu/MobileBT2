@@ -2,6 +2,8 @@
 
 Ứng dụng Android trắc nghiệm kiến thức **Lập trình, Android (Kotlin / Jetpack Compose) và Git / Khoa học máy tính**, được xây dựng hoàn toàn bằng **Kotlin** và **Jetpack Compose (Material 3)**, lưu kỷ lục điểm cao nhất offline bằng `SharedPreferences` và đóng gói chuẩn Gradle để biên dịch trực tiếp thành file `.APK` trên Android Studio.
 
+📥 **Tải file cài đặt trực tiếp:** [apk/ITQuizMaster.apk](./apk/ITQuizMaster.apk) *(~9.5 MB – Cài đặt trực tiếp trên Android 7.0 trở lên)*
+
 ---
 
 ## 👨‍💻 Thông tin tác giả
@@ -59,11 +61,11 @@
 - **Bất đồng bộ / Bộ đếm thời gian:** Kotlin Coroutines (`LaunchedEffect`, `delay`)
 - **Quản lý trạng thái:** Compose State (`remember`, `mutableStateOf`, `mutableIntStateOf`)
 - **Lưu trữ cục bộ (Offline):** Android `SharedPreferences` (`Context.MODE_PRIVATE`)
-- **Công cụ phát triển & biên dịch:** Android Studio, Gradle, Android Emulator (AVD)
+- **Công cụ phát triển & biên dịch:** Android Studio, Gradle 9.5.0, Android Emulator (AVD)
 
 ---
 
-## 🔄 Quy trình phát triển dự án
+## 🔄 Quy trình phát triển & Minh chứng thực tế
 
 ```text
 Google AI Studio (Prompting & Sinh mã nguồn)
@@ -72,12 +74,40 @@ Google AI Studio (Prompting & Sinh mã nguồn)
      GitHub (Lưu trữ, quản lý phiên bản & tài liệu README.md)
         │
         ▼
-Android Studio (Pull mã nguồn → Sync Gradle → Build APK & Chạy Emulator)
+Android Studio (Pull/Clone mã nguồn → Sync Gradle → Build APK & Chạy Emulator)
 ```
 
-1. **Google AI Studio (Prompting):** Thiết kế kiến trúc, xây dựng prompt chi tiết ràng buộc kỹ thuật Compose ổn định và tạo trọn bộ `MainActivity.kt` cùng `README.md`.
-2. **Push lên GitHub:** Đóng gói cấu trúc Gradle chuẩn Android Studio và đẩy lên repository `HoangDinhHieu/MobileBT2`.
-3. **Pull về Android Studio:** Clone/Pull dự án từ GitHub trực tiếp vào Android Studio, đồng bộ Gradle, biên dịch ra file `.apk` và chạy kiểm thử trên máy ảo Android Emulator.
+### 1. Google AI Studio: Nhập Prompt & Sinh mã nguồn `MainActivity.kt` + `README.md`
+<p align="center">
+  <img src="./image/01-google-ai-studio-prompt-code.jpg" alt="Hình 1: Prompt và mã nguồn Kotlin sinh ra từ Google AI Studio" width="880" />
+  <br />
+  <em>Hình 1: Thiết kế Prompt và sinh trọn bộ mã nguồn Kotlin Jetpack Compose trên Google AI Studio.</em>
+</p>
+
+### 2. Android Studio: Kéo (Clone) dự án từ GitHub & Biên dịch ra file `.APK`
+<p align="center">
+  <img src="./image/02-android-studio-clone-github.jpg" alt="Hình 2: Kéo dự án từ GitHub về Android Studio" width="880" />
+  <br />
+  <em>Hình 2: Kéo mã nguồn từ GitHub về Android Studio và đồng bộ Gradle thành công.</em>
+</p>
+
+<p align="center">
+  <img src="./image/03-android-studio-build-apk-thanh-cong.jpg" alt="Hình 3: Biên dịch APK thành công trong Android Studio" width="880" />
+  <br />
+  <em>Hình 3: Biên dịch xuất gói cài đặt app-debug.apk thành công trên Android Studio.</em>
+</p>
+
+### 3. Chạy mô phỏng thực tế trên Máy ảo Android Emulator (`Medium Phone`)
+
+| Trang chủ (`HOME`) | Thông tin tác giả (`AUTHOR`) |
+| :-: | :-: |
+| <img src="./image/04-may-ao-trang-chu.jpg" alt="Hình 4: Màn hình Trang chủ IT Quiz Master trên máy ảo" width="420" /> | <img src="./image/05-may-ao-thong-tin-tac-gia.jpg" alt="Hình 5: Màn hình Thông tin tác giả trên máy ảo" width="420" /> |
+| *Hình 4: Trang chủ hiển thị Kỷ lục, 15 câu hỏi và 3 chủ đề lựa chọn.* | *Hình 5: Màn hình Thông tin tác giả Hoàng Đình Hiếu (`K235480106025`).* |
+
+| Chọn sai đáp án & Giải thích | Chọn đúng đáp án (+10 điểm) | Tổng kết & Kỷ lục mới |
+| :-: | :-: | :-: |
+| <img src="./image/06-may-ao-tra-loi-sai-va-giai-thich.jpg" alt="Hình 6: Trả lời sai hiện màu đỏ và giải thích đáp án đúng" width="280" /> | <img src="./image/07-may-ao-tra-loi-dung-cong-diem.jpg" alt="Hình 7: Trả lời đúng hiện màu xanh lá và cộng 10 điểm" width="280" /> | <img src="./image/08-may-ao-ket-qua-ky-luc-moi.jpg" alt="Hình 8: Màn hình tổng kết và thông báo kỷ lục mới" width="280" /> |
+| *Hình 6: Chọn sai báo Đỏ, tô Xanh đáp án đúng kèm giải thích.* | *Hình 7: Chọn đúng báo Xanh lá, cộng +10 điểm tức thì.* | *Hình 8: Màn hình Kết quả lưu điểm kỷ lục offline.* |
 
 ---
 
@@ -89,25 +119,20 @@ MobileBT2/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
-├── gradle/
-│   └── wrapper/
-│       └── gradle-wrapper.properties
-├── image/
-│   └── 01-google-ai-studio-prompt-code.jpg
+├── gradlew / gradlew.bat
+├── apk/
+│   └── ITQuizMaster.apk         # File APK đã biên dịch sẵn để cài đặt
+├── image/                       # Ảnh minh chứng quy trình & chạy mô phỏng
 └── app/
     ├── build.gradle.kts
     └── src/
         └── main/
             ├── AndroidManifest.xml
-            ├── res/
-            │   └── values/
-            │       ├── strings.xml
-            │       └── themes.xml
-            └── java/
-                └── com/
-                    └── hieuhd/
-                        └── itquizmaster/
-                            └── MainActivity.kt
+            ├── res/values/
+            │   ├── strings.xml
+            │   └── themes.xml
+            └── java/com/hieuhd/itquizmaster/
+                └── MainActivity.kt
 ```
 
 ---
@@ -115,23 +140,17 @@ MobileBT2/
 ## 🚀 Hướng dẫn kéo từ GitHub, biên dịch APK và chạy mô phỏng trên Android Studio
 
 ### Bước 1: Kéo mã nguồn từ GitHub về Android Studio
-1. Mở **Android Studio** → chọn **Get from VCS** *(hoặc `File` → `New` → `Project from Version Control...`)*.
+1. Mở **Android Studio** → chọn **Clone Repository** *(hoặc `File` → `New` → `Project from Version Control...`)*.
 2. Dán đường dẫn repository:
    ```text
    https://github.com/HoangDinhHieu/MobileBT2.git
    ```
-3. Nhấn **Clone** → đợi Android Studio đồng bộ thư viện (**Gradle Sync**) tự động hoàn tất.
+3. Chọn thư mục lưu không dấu tiếng Việt (ví dụ `E:\AndroidProjects\MobileBT2`) → nhấn **Clone** → đợi **Gradle Sync** hoàn tất.
 
 ### Bước 2: Chạy mô phỏng trực tiếp trên Máy ảo (Android Emulator)
-1. Trong Android Studio, mở **Device Manager** và chọn/tạo một máy ảo Android (ví dụ: Pixel API 34–36).
-2. Nhấn nút **Run ▶** (hoặc phím tắt `Shift + F10`).
-3. Ứng dụng **IT Quiz Master** sẽ tự động cài đặt và khởi chạy trên máy ảo.
+1. Trong Android Studio, mở **Device Manager** và chọn/tạo một máy ảo Android (ví dụ: `Medium Phone` hoặc `Pixel`).
+2. Nhấn nút **Run ▶** (hoặc phím tắt `Shift + F10`) để cài đặt và khởi chạy **IT Quiz Master** trên máy ảo.
 
 ### Bước 3: Biên dịch ra file APK cài đặt
-1. Trên thanh menu Android Studio, chọn **Build** → **Build Bundle(s) / APK(s)** → **Build APK(s)** *(hoặc **Generate App Bundles or APKs** → **Generate APKs**)*.
-2. Khi biên dịch hoàn tất, nhấn **locate** trên thông báo góc phải dưới màn hình.
-3. File APK nằm tại đường dẫn:
-   ```text
-   app/build/outputs/apk/debug/app-debug.apk
-   ```
-4. Kéo thả trực tiếp file `app-debug.apk` vào máy ảo Android Emulator (hoặc LDPlayer / điện thoại Android thật) để cài đặt và trải nghiệm.
+1. Trên thanh menu Android Studio, chọn **Build** → **Generate App Bundles or APKs** → **Generate APKs** *(hoặc **Build APK(s)**)*.
+2. Khi biên dịch hoàn tất, nhấn **locate** trên thông báo góc phải dưới màn hình để lấy file `app/build/outputs/apk/debug/app-debug.apk` (hoặc tải trực tiếp bản đã đóng gói tại [apk/ITQuizMaster.apk](./apk/ITQuizMaster.apk)).

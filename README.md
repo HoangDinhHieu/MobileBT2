@@ -109,6 +109,13 @@ Android Studio (Pull/Clone mã nguồn → Sync Gradle → Build APK & Chạy Em
 | <img src="./image/06-may-ao-tra-loi-sai-va-giai-thich.jpg" alt="Hình 6: Trả lời sai hiện màu đỏ và giải thích đáp án đúng" width="280" /> | <img src="./image/07-may-ao-tra-loi-dung-cong-diem.jpg" alt="Hình 7: Trả lời đúng hiện màu xanh lá và cộng 10 điểm" width="280" /> | <img src="./image/08-may-ao-ket-qua-ky-luc-moi.jpg" alt="Hình 8: Màn hình tổng kết và thông báo kỷ lục mới" width="280" /> |
 | *Hình 6: Chọn sai báo Đỏ, tô Xanh đáp án đúng kèm giải thích.* | *Hình 7: Chọn đúng báo Xanh lá, cộng +10 điểm tức thì.* | *Hình 8: Màn hình Kết quả lưu điểm kỷ lục offline.* |
 
+### 4. Triển khai & Chạy thực tế trên Điện thoại Android thật
+
+| Trang chủ (`HOME`) | Thông tin tác giả (`AUTHOR`) | Trả lời đúng (+10 điểm) | Tổng kết (`Lập trình viên cứng`) |
+| :-: | :-: | :-: | :-: |
+| <img src="./image/09-dien-thoai-that-trang-chu.jpg" alt="Hình 9: Màn hình Trang chủ chạy trên điện thoại Android thật" width="210" /> | <img src="./image/10-dien-thoai-that-thong-tin-tac-gia.jpg" alt="Hình 10: Màn hình Thông tin tác giả trên điện thoại Android thật" width="210" /> | <img src="./image/11-dien-thoai-that-tra-loi-cau-hoi.jpg" alt="Hình 11: Trả lời đúng câu hỏi HTTP 404 trên điện thoại Android thật" width="210" /> | <img src="./image/12-dien-thoai-that-ket-qua-ky-luc.jpg" alt="Hình 12: Màn hình tổng kết 50 điểm và kỷ lục mới trên điện thoại thật" width="210" /> |
+| *Hình 9: Giao diện Trang chủ trên điện thoại thật.* | *Hình 10: Thông tin sinh viên hiển thị sắc nét.* | *Hình 11: Chọn đáp án đúng và xem giải thích.* | *Hình 12: Đạt 50/70 điểm, danh hiệu Lập trình viên cứng.* |
+
 ---
 
 ## 📂 Cấu trúc dự án

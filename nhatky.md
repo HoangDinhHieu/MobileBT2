@@ -136,6 +136,27 @@ Chuyển tệp `ITQuizMaster.apk` sang điện thoại Android thật, cấp quy
 
 ---
 
-## 5. Tổng kết
+## 5. Nâng cấp sản phẩm lên Phiên bản v2.0 (Hoàn thiện trải nghiệm & Điểm nhấn kỹ thuật)
+
+Sau khi phiên bản v1.0 đã chạy ổn định trên cả máy ảo và điện thoại thật, tôi tiếp tục thực hiện vòng lặp *Vibe coding* để nâng cấp **IT Quiz Master** lên **v2.0 (`versionCode = 2`)** nhằm tăng tính chuyên nghiệp, độ kịch tính của trò chơi và chiều sâu kỹ thuật Android:
+
+1. **Mở rộng ngân hàng câu hỏi & Cơ chế Game:**
+   - Tăng từ 15 lên **30 câu hỏi** chia đều 3 chuyên đề (*Android & Kotlin*, *Jetpack Compose & Gradle*, *Git & Khoa học máy tính*).
+   - Bổ sung **Chuỗi thắng liên tiếp (🔥 Streak Combo +5đ)** và **2 Quyền trợ giúp** mỗi ván (*🎯 50:50* và *⏱️ +10 giây*).
+2. **Nâng cấp UI/UX & Hiệu ứng chuyển động:**
+   - Thêm chế độ **Sáng / Tối (☀️ / 🌙 Dark Mode)** lưu trạng thái tự động.
+   - Tích hợp `AnimatedContent`, `animateColorAsState`, `animateFloatAsState` giúp chuyển màn hình, đổi màu đáp án và thanh thời gian trôi mượt mà; đồng thời cập nhật `LinearProgressIndicator(progress = { ... })` chuẩn API Material 3 mới nhất (không còn cảnh báo deprecated).
+3. **Phản hồi Âm thanh & Rung + Lưu Lịch sử & Ôn tập:**
+   - Tích hợp `ToneGenerator` và `Vibrator`/`VibrationEffect` (kèm quyền `VIBRATE` trong `AndroidManifest.xml`) có nút bật/tắt 🔊/🔇.
+   - Bổ sung màn hình **Lịch sử lượt chơi (`HISTORY`)** lưu tối đa 20 ván gần nhất bằng `JSONArray` trong `SharedPreferences`, và màn hình **Xem lại câu làm sai (`REVIEW`)** ngay sau khi kết thúc ván.
+4. **Kiểm chứng biên dịch v2.0:** Chạy `./gradlew.bat assembleDebug` thành công **100% (0 lỗi, 0 cảnh báo Kotlin)** và đóng gói lại tệp `apk/ITQuizMaster.apk`.
+
+<img src="image/13-v2-dark-mode-trang-chu.jpg" width="600" alt="IT Quiz Master v2.0 - Trang chủ Dark Mode">
+
+<img src="image/14-v2-dark-mode-tro-giup-50-50.jpg" width="600" alt="IT Quiz Master v2.0 - Quyền trợ giúp 50:50 trên Dark Mode">
+
+---
+
+## 6. Tổng kết
 - **Kết quả đạt được:** Hoàn thiện quy trình *Vibe coding* từ Ý tưởng → Tinh chỉnh Prompt → Google AI Studio sinh code → GitHub quản lý mã nguồn → Android Studio biên dịch thành công tệp `.APK` và chạy ổn định trên cả Máy ảo lẫn Điện thoại Android thật.
 - **Lưu ý gặp phải & Cách xử lý:** Khi clone dự án trên Windows cần chọn thư mục đường dẫn không có dấu tiếng Việt (ví dụ `E:\AndroidProjects\MobileBT2`) để `gradlew.bat` và trình biên dịch Gradle hoạt động trơn tru không báo lỗi đường dẫn.

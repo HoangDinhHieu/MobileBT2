@@ -20,38 +20,35 @@
 
 ---
 
-## ✨ Các tính năng chính
+## ✨ Các tính năng chính (Phiên bản v2.0)
 
-Ứng dụng gồm **4 màn hình** điều hướng mượt mà bằng State ngay trong Jetpack Compose:
+Ứng dụng gồm **6 màn hình** điều hướng mượt mà bằng `AnimatedContent` ngay trong Jetpack Compose:
 
 1. **Trang chủ (`HOME`)**
-   - Hiển thị tiêu đề nổi bật **IT Quiz Master** cùng phụ đề *"Thử thách kiến thức Lập trình & Android"*.
-   - Thẻ thống kê **Kỷ lục cao nhất (High Score)** lưu offline trên thiết bị bằng `SharedPreferences` và tổng số câu hỏi hiện có.
-   - Bộ nút chọn chủ đề linh hoạt:
-     - **Tất cả (15 câu)**
-     - **Android & Kotlin** (8 câu)
-     - **Git & Khoa học máy tính** (7 câu)
-   - Nút **Bắt đầu chơi ngay** và **Thông tin tác giả**.
+   - Hiển thị tiêu đề nổi bật **IT Quiz Master v2.0**, nút chuyển đổi nhanh **🌙 Sáng / Tối (Dark Mode)** và **🔊 Bật / Tắt âm thanh** ngay trên thanh tiêu đề.
+   - Thẻ thống kê **Kỷ lục cao nhất (High Score)** lưu offline trên thiết bị bằng `SharedPreferences` và tổng số **30 câu hỏi**.
+   - Bộ nút chọn 4 chế độ chủ đề:
+     - **Tất cả (30 câu)**
+     - **Android & Kotlin** (10 câu)
+     - **Jetpack Compose & Gradle** (10 câu)
+     - **Git & Khoa học máy tính** (10 câu)
+   - Nút **Bắt đầu chơi ngay**, **📜 Lịch sử lượt chơi** và **👤 Tác giả**.
 
 2. **Chơi đố vui (`QUIZ`)**
-   - Ngân hàng **15 câu hỏi trắc nghiệm tiếng Việt** có 4 đáp án `A, B, C, D`, chỉ số đáp án đúng và giải thích ngắn gọn dễ hiểu.
-   - Xáo trộn thứ tự câu hỏi mỗi lần bắt đầu lượt chơi mới (`shuffled()`).
-   - Đồng hồ đếm ngược **15 giây mỗi câu** bằng `LaunchedEffect` + `kotlinx.coroutines.delay`, kèm thanh `LinearProgressIndicator` tự động đổi màu (Xanh → Vàng cam → Đỏ) khi sắp hết giờ.
-   - Hết 15 giây tự động khóa câu hỏi, hiển thị đáp án đúng và giải thích.
-   - Phản hồi trực quan ngay khi chọn đáp án: **Xanh lá (✅)** nếu đúng (+10 điểm), **Đỏ (❌)** nếu sai (đồng thời tô xanh đáp án đúng).
-   - Khung **💡 Giải thích** rõ ràng và nút **Câu tiếp theo ➔** / **Xem kết quả 🏁**, kèm nút **Thoát** về Trang chủ.
+   - Ngân hàng **30 câu hỏi trắc nghiệm tiếng Việt** có 4 đáp án `A, B, C, D` và giải thích chi tiết.
+   - **Chuỗi thắng liên tiếp (🔥 Streak Combo):** Trả lời đúng từ câu thứ 2 liên tiếp trở đi được cộng thêm `+5` điểm thưởng combo mỗi câu.
+   - **2 Quyền trợ giúp (Lifelines)** mỗi lượt chơi: **🎯 50:50** (ẩn 2 đáp án sai) và **⏱️ Thêm +10 giây**.
+   - Đồng hồ đếm ngược **15 giây mỗi câu** bằng `LaunchedEffect` + `animateFloatAsState`, thanh tiến độ đổi màu mượt (`animateColorAsState`).
+   - Phản hồi trực quan Xanh lá (✅) / Đỏ (❌), âm thanh (`ToneGenerator`) & rung nhẹ (`Vibrator` / `VibrationEffect`), kèm khung **💡 Giải thích** rõ ràng.
 
-3. **Tổng kết (`RESULT`)**
-   - Hiển thị tổng điểm đạt được, số câu trả lời đúng và chủ đề vừa chơi.
-   - Tự động cập nhật kỷ lục vào `SharedPreferences` và hiển thị thông báo **🎉 KỶ LỤC MỚI!** khi phá kỷ lục.
-   - Xếp hạng danh hiệu theo tỉ lệ trả lời đúng:
-     - Từ 80% trở lên: **🏆 Bậc thầy Android**
-     - Từ 50% đến dưới 80%: **💻 Lập trình viên cứng**
-     - Dưới 50%: **🌱 Tân binh IT**
-   - Hai nút **Chơi lại** và **Về màn hình chính**.
+3. **Tổng kết (`RESULT`) & Xem lại câu làm sai (`REVIEW`)**
+   - Hiển thị tổng điểm, số câu đúng, **Combo tối đa (🔥)**, thông báo **🎉 KỶ LỤC MỚI!** và xếp hạng danh hiệu (*🏆 Bậc thầy Android*, *💻 Lập trình viên cứng*, *🌱 Tân binh IT*).
+   - Tự động lưu kết quả vào **Lịch sử chơi** offline (`JSONArray` trong `SharedPreferences`).
+   - Nút **🔍 Xem lại các câu làm sai & giải thích** giúp người chơi ôn lại ngay những câu chưa trả lời đúng.
 
-4. **Thông tin tác giả (`AUTHOR`)**
-   - Thẻ thông tin sinh viên, môn học và quy trình phát triển dự án rõ ràng, kèm nút quay lại Trang chủ.
+4. **Lịch sử lượt chơi (`HISTORY`) & Thông tin tác giả (`AUTHOR`)**
+   - Thống kê tối đa 20 lượt chơi gần nhất (thời gian, chủ đề, số câu đúng, chuỗi combo, điểm số) và nút xóa lịch sử.
+   - Thẻ thông tin sinh viên, môn học (`TEE0419`) và quy trình thực hiện dự án rõ ràng.
 
 ---
 
@@ -116,6 +113,13 @@ Android Studio (Pull/Clone mã nguồn → Sync Gradle → Build APK & Chạy Em
 | :-: | :-: | :-: | :-: |
 | <img src="./image/09-dien-thoai-that-trang-chu.jpg" alt="Hình 9: Màn hình Trang chủ chạy trên điện thoại Android thật" width="210" /> | <img src="./image/10-dien-thoai-that-thong-tin-tac-gia.jpg" alt="Hình 10: Màn hình Thông tin tác giả trên điện thoại Android thật" width="210" /> | <img src="./image/11-dien-thoai-that-tra-loi-cau-hoi.jpg" alt="Hình 11: Trả lời đúng câu hỏi HTTP 404 trên điện thoại Android thật" width="210" /> | <img src="./image/12-dien-thoai-that-ket-qua-ky-luc.jpg" alt="Hình 12: Màn hình tổng kết 50 điểm và kỷ lục mới trên điện thoại thật" width="210" /> |
 | *Hình 9: Giao diện Trang chủ trên điện thoại thật.* | *Hình 10: Thông tin sinh viên hiển thị sắc nét.* | *Hình 11: Chọn đáp án đúng và xem giải thích.* | *Hình 12: Đạt 50/70 điểm, danh hiệu Lập trình viên cứng.* |
+
+### 5. Giao diện Phiên bản v2.0 (Dark Mode & Quyền trợ giúp 50:50)
+
+| Trang chủ v2.0 (Dark Mode – 30 câu) | Dùng quyền trợ giúp 50:50 (Dark Mode) |
+| :-: | :-: |
+| <img src="./image/13-v2-dark-mode-trang-chu.jpg" alt="Hình 13: Giao diện Trang chủ v2.0 chế độ Dark Mode" width="420" /> | <img src="./image/14-v2-dark-mode-tro-giup-50-50.jpg" alt="Hình 14: Sử dụng quyền trợ giúp 50:50 trong chế độ Dark Mode" width="420" /> |
+| *Hình 13: Trang chủ v2.0 chế độ Tối với 4 chủ đề, 30 câu hỏi và nút Lịch sử.* | *Hình 14: Quyền trợ giúp 50:50 ẩn 2 đáp án sai (C, D) và hiển thị giải thích.* |
 
 ---
 

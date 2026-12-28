@@ -2,7 +2,8 @@
 
 Ứng dụng Android trắc nghiệm kiến thức **Lập trình, Android (Kotlin / Jetpack Compose) và Git / Khoa học máy tính**, được xây dựng hoàn toàn bằng **Kotlin** và **Jetpack Compose (Material 3)**, lưu kỷ lục điểm cao nhất offline bằng `SharedPreferences` và đóng gói chuẩn Gradle để biên dịch trực tiếp thành file `.APK` trên Android Studio.
 
-📥 **Tải file cài đặt trực tiếp:** [apk/ITQuizMaster.apk](./apk/ITQuizMaster.apk) *(~9.5 MB – Cài đặt trực tiếp trên Android 7.0 trở lên)*
+📥 **Tải file cài đặt trực tiếp:** [apk/ITQuizMaster.apk](./apk/ITQuizMaster.apk) *(~9.5 MB – Cài đặt trực tiếp trên Android 7.0 trở lên)*  
+📓 **Nhật ký thực hiện chi tiết:** [nhatky.md](./nhatky.md) *(Ghi lại đầy đủ quá trình từ ý tưởng, prompt đến chạy thử trên máy thật)*
 
 ---
 
